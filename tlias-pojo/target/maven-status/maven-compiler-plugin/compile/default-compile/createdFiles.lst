@@ -1,0 +1,14 @@
+com\aston\pojo\JobOption.class
+com\aston\pojo\log.class
+com\aston\pojo\LoginInfo.class
+com\aston\pojo\Student.class
+com\aston\pojo\Clazz.class
+com\aston\pojo\EmpQueryParam.class
+com\aston\pojo\queryString.class
+com\aston\pojo\EmpLog.class
+com\aston\pojo\OperateLog.class
+com\aston\pojo\Result.class
+com\aston\pojo\EmpExpr.class
+com\aston\pojo\PageResult.class
+com\aston\pojo\Dept.class
+com\aston\pojo\Emp.class

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aston.mapper.ClazzMapper">
+    <!-- 插入班级 -->
+    <insert id="save" parameterType="com.aston.pojo.Clazz" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO clazz (
+            name,
+            room,
+            begin_date,
+            end_date,
+            master_id,
+            subject
+        ) VALUES (
+                     #{name},
+                     #{room},
+                     #{beginDate},
+                     #{endDate},
+                     #{masterId},
+                     #{subject}
+                 )
+    </insert>
+    <update id="update">
+        UPDATE clazz
+        <set>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="room != null and room != ''">room = #{room},</if>
+            <if test="beginDate != null">begin_date = #{beginDate},</if>
+            <if test="endDate != null">end_date = #{endDate},</if>
+            <if test="masterId != null">master_id = #{masterId},</if>
+            <if test="subject != null">subject = #{subject},</if>
+            update_time = NOW() <!-- 总是更新修改时间 -->
+        </set>
+        WHERE id = #{id}
+    </update>
+    <delete id="deteleById">
+        delete  from clazz where id =#{id}
+    </delete>
+    <select id="list" resultType="com.aston.pojo.Clazz">
+        SELECT
+        c.*,
+        e.id as masterId,      <!-- 明确指定别名 -->
+        e.name as masterName   <!-- 避免字段冲突 -->
+        FROM clazz c
+        LEFT JOIN emp e ON c.master_id = e.id
+        <where>
+            <if test="name != null and name != ''">
+                AND c.name LIKE CONCAT('%', #{name}, '%')  <!-- 指定表别名 -->
+            </if>
+            <if test="begin != null and end != null">
+                AND c.begin_date BETWEEN #{begin} AND #{end}
+            </if>
+        </where>
+        ORDER BY c.update_time DESC
+    </select>
+    <select id="selectById" resultType="com.aston.pojo.Clazz">
+        select c.*,e.id masterId,e.name masterName from clazz c left join emp e on c.master_id=e.id where c.id=#{id}
+    </select>
+    <select id="findAll" resultType="com.aston.pojo.Clazz">
+        SELECT *
+        FROM clazz
+    </select>
+
+</mapper>
